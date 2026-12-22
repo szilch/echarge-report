@@ -1,6 +1,7 @@
 package pdf
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -61,7 +62,7 @@ func (s *Service) merge(dst string, srcs []string) error {
 	tmpFile.Close()
 	defer os.Remove(tmpPath)
 
-	if err := api.MergeCreateFile(allFiles, tmpPath, false, nil); err != nil {
+	if err := api.MergeCreateFile(context.Background(), allFiles, tmpPath, false, nil); err != nil {
 		return fmt.Errorf("merge PDFs: %w", err)
 	}
 
